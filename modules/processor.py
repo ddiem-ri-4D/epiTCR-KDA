@@ -1,3 +1,10 @@
+"""Turn TCR and epitope sequences into dihedral-angle feature vectors.
+
+Each sequence has one .tsv of phi/psi angles in datasets/dihedral_angles/.
+A CDR3b contributes 34 values and an epitope 18, which prepare_cv_data()
+reshapes into the (17, 4, 1) tensor the models take as input.
+"""
+
 import pandas as pd
 import numpy as np
 import os

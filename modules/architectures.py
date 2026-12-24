@@ -1,3 +1,10 @@
+"""The knowledge-distillation model behind epiTCR-KDA.
+
+Distiller trains a small student network against a larger teacher, combining
+the student loss, a KL divergence between their softened outputs, and an
+attention-based feature-distillation term.
+"""
+
 import tensorflow as tf
 from tensorflow import keras
 
