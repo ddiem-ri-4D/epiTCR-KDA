@@ -15,6 +15,14 @@ from Bio.PDB import PDBParser, CaPPBuilder
 from math import degrees
 
 def ramachandran_type(phi, psi):
+    """Label the (phi, psi) pair with a Ramachandran region.
+
+    Note: the first test of each phi band accepts every psi, so the two tests
+    that follow it can never be reached and only A, D and G are ever returned.
+    The intended psi boundaries are not recorded anywhere, so they are left as
+    written. This is the fourth column of the .tsv output, which modules/
+    processor.py discards, so the models are unaffected either way.
+    """
     if -180 <= phi <= 180 and -180 <= psi <= 180:
         if -180 <= phi <= -60 and -180 <= psi <= 180:
             return "A"
