@@ -16,7 +16,7 @@ def main():
     parser.add_argument("-tr", "--trainfile", help="Specify the full path of the training file with TCR sequences")
     parser.add_argument("-te", "--testfile", help="Specify the full path of the file with TCR sequences")
     parser.add_argument("-sm", "--savemodel", help="Specify save model file")
-    parser.add_argument("-otest", "--outfiletest", default=sys.stdout, help="Specify output file")
+    parser.add_argument("-o", "--outfile", default=sys.stdout, help="Specify output file")
 
     args = parser.parse_args()
 
@@ -58,4 +58,17 @@ def main():
 
     print("###---EVALUATION-TEST")
 
-    predicted_probabilities = knn_model.predict_proba(X_test_cv.reshape(len(X_test_cv), -
+    predicted_probabilities = knn_model.predict_proba(X_test_cv.reshape(len(X_test_cv), -1))[:, 1]
+    predicted_labels = (predicted_probabilities >= 0.5).astype(int)
+
+    df_label = pd.DataFrame({
+        'proba_pred': predicted_probabilities,
+        'binder_pred': predicted_labels
+    })
+    data_pred = pd.concat([test_data, df_label], axis=1)
+
+    print("###---SAVE DATA TEST")
+    data_pred.to_parquet(args.outfile)
+
+if __name__ == "__main__":
+    main()

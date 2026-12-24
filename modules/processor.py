@@ -4,8 +4,8 @@ import os
 from imblearn.under_sampling import RandomUnderSampler
 
 def data_representation(data):
-    cdr3_data = extract_protein_dihedral(data.CDR3b.unique(), "./datasets/DA_TSVFiles/")
-    epitope_data = extract_protein_dihedral(data.epitope.unique(), "./datasets/DA_TSVFiles/")
+    cdr3_data = extract_protein_dihedral(data.CDR3b.unique(), "./datasets/dihedral_angles/")
+    epitope_data = extract_protein_dihedral(data.epitope.unique(), "./datasets/dihedral_angles/")
 
     combined_data = create_dataframe(data, cdr3_data, epitope_data)
     combined_data_split = combined_data[[f'T{i}' for i in range(1, 35)] + [f'E{i}' for i in range(1, 19)]]
@@ -94,15 +94,6 @@ def list_unseen_epitopes(train_data, test_data):
     
     unseen_epitopes = test_epitopes - train_epitopes
     return list(unseen_epitopes), len(unseen_epitopes)
-
-def validate_epitope_length(df):
-    invalid_chars = r"[*_\-O1ylX/ #(?]"
-    df = df[~df.Antigen.str.contains(invalid_chars)]
-    df["len_epitope"] = df.Antigen.str.len()
-    df = df[(df["len_epitope"] <= 11) & (df["len_epitope"] >= 8)]
-    df.drop(['len_epitope'], axis=1, inplace=True)
-    df.reset_index(drop=True, inplace=True)
-    return df
 
 def process_sequence(sequence):
     return sequence[1:-1] if sequence.startswith('C') and sequence.endswith('F') else sequence
