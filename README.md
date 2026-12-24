@@ -21,33 +21,33 @@ source activate kda
 ```
 
 ### 2. Prepare data
-- Download training and testing data from [`datasets`](https://github.com/ddiem-ri-4D/epiTCR-KDA/tree/main/datasets/DATA_4MODEL) folder.
-- Download 3D structure and dihedral angles of TCR and peptide from folders [`3DS_PDBFiles`](https://github.com/ddiem-ri-4D/epiTCR-KDA/tree/main/datasets/3DS_PDBFiles) and [`DA_TSVFiles`](https://github.com/ddiem-ri-4D/epiTCR-KDA/tree/main/datasets/DA_TSVFiles).
+- Download training and testing data from [`datasets`](https://github.com/ddiem-ri-4D/epiTCR-KDA/tree/main/datasets/model_data) folder.
+- Download 3D structure and dihedral angles of TCR and peptide from folders [`structures_pdb`](https://github.com/ddiem-ri-4D/epiTCR-KDA/tree/main/datasets/structures_pdb) and [`dihedral_angles`](https://github.com/ddiem-ri-4D/epiTCR-KDA/tree/main/datasets/dihedral_angles).
 
 ### 3. Check if TCR/pep sequences are present in DA folders
 - Prepare a list containing unique TCR/peptides from data for training/testing.
-- Check if unique TCR/peptides are already present in DA_TSVFiles folders or not by executing the following command:
+- Check if unique TCR/peptides are already present in dihedral_angles folders or not by executing the following command:
 
 ```bash
 cd utils
-python3 check3DSDA.py 
+python3 check_missing_structures.py 
 ```
 
 + If they are already complete, proceed to step 4.
-+ If not, run 3D structure using [OmegaFold](https://github.com/HeliXonProtein/OmegaFold) and add structure to [PDB folders](https://github.com/ddiem-ri-4D/epiTCR-KDA/tree/main/datasets/3DS_PDBFiles), following steps below:
++ If not, run 3D structure using [OmegaFold](https://github.com/HeliXonProtein/OmegaFold) and add structure to [PDB folders](https://github.com/ddiem-ri-4D/epiTCR-KDA/tree/main/datasets/structures_pdb), following steps below:
 
 #### 3.1 Run OmegaFold
-- Prepare a FASTA file containing TCR/peptide sequences to run OmegaFold, see an example [here](https://github.com/ddiem-ri-4D/epiTCR-KDA/blob/main/datasets/DATA_4RUN/INPUT_FILE.fasta).
-- Refer to OmegaFold running steps [here](https://github.com/HeliXonProtein/OmegaFold), and place output into [PDB files](https://github.com/ddiem-ri-4D/epiTCR-KDA/tree/main/datasets/3DS_PDBFiles) directory.
+- Prepare a FASTA file containing TCR/peptide sequences to run OmegaFold, see an example [here](https://github.com/ddiem-ri-4D/epiTCR-KDA/blob/main/datasets/omegafold_input/example_input.fasta).
+- Refer to OmegaFold running steps [here](https://github.com/HeliXonProtein/OmegaFold), and place output into [PDB files](https://github.com/ddiem-ri-4D/epiTCR-KDA/tree/main/datasets/structures_pdb) directory.
 - Double-check for any TCR/peptides that might still lack a structure. If all structures are present, proceed to step 3.2.
 
 #### 3.2 Run Biopython
-- After obtaining 3D structure, run [Biopython](https://biopython.org/docs/dev/api/Bio.PDB.internal_coords.html) to retrieve Dihedral Angles information, resulting in an output *.tsv file, see an example [here](https://github.com/ddiem-ri-4D/epiTCR-KDA/blob/main/datasets/DA_TSVFiles/AAFKGAQKLV.tsv).
-- output *.tsv files containing Dihedral Angles information are placed into [DA folders](https://github.com/ddiem-ri-4D/epiTCR-KDA/tree/main/datasets/DA_TSVFiles) directory.
+- After obtaining 3D structure, run [Biopython](https://biopython.org/docs/dev/api/Bio.PDB.internal_coords.html) to retrieve Dihedral Angles information, resulting in an output *.tsv file, see an example [here](https://github.com/ddiem-ri-4D/epiTCR-KDA/blob/main/datasets/dihedral_angles/AAFKGAQKLV.tsv).
+- output *.tsv files containing Dihedral Angles information are placed into [DA folders](https://github.com/ddiem-ri-4D/epiTCR-KDA/tree/main/datasets/dihedral_angles) directory.
 
 ```bash
 cd utils
-python3 PDB2DA.py
+python3 pdb_to_dihedral_angles.py
 ```
 
 ### 4. Retrain and Predict Model
@@ -64,17 +64,17 @@ python3 PDB2DA.py
 - An example for training and testing
 ```bash
 python3 train.py \
-        --trainfile ./datasets/DATA_4MODEL/TRAIN-TEST/train.parquet \
-        --testfile ./datasets/DATA_4MODEL/TRAIN-TEST/test.parquet \
+        --trainfile ./datasets/model_data/train_test/train.parquet \
+        --testfile ./datasets/model_data/train_test/test.parquet \
         --savemodel ./models/KDA_model.h5 \
-        --outfile ./datasets/DATA_4PRED/test_prediction.parquet
+        --outfile ./datasets/predictions/test_prediction.parquet
 ```
 
 ```bash
 python3 test.py \
-        --testfile ./datasets/DATA_4MODEL/TRAIN-TEST/test.parquet \
+        --testfile ./datasets/model_data/train_test/test.parquet \
         --savedmodel ./models/KDA_model.h5 \
-        --outfile ./datasets/DATA_4PRED/test_prediction.parquet
+        --outfile ./datasets/predictions/test_prediction.parquet
 ```
 
 ### 5. Contact

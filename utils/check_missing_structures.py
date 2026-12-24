@@ -5,7 +5,7 @@ them against the .tsv files in the dihedral-angle directory. Sequences without a
 file are written to a FASTA file, ready to be folded with OmegaFold.
 
 Run from the repository root:
-    python3 utils/check3DSDA.py --input datasets/DATA_4MODEL/TRAIN-TEST/train.parquet
+    python3 utils/check_missing_structures.py --input datasets/model_data/train_test/train.parquet
 """
 
 import os
@@ -34,7 +34,7 @@ def parse_args(argv=None):
         help="Dataset with CDR3b and epitope columns (.parquet or .csv)",
     )
     parser.add_argument(
-        "-d", "--angledir", default="./datasets/DA_TSVFiles",
+        "-d", "--angledir", default="./datasets/dihedral_angles",
         help="Directory holding the dihedral-angle .tsv files",
     )
     parser.add_argument(
