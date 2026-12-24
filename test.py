@@ -1,4 +1,12 @@
-import numpy as np
+r"""Predict TCR-peptide binding with a trained epiTCR-KDA model.
+
+Run from the repository root, for example:
+    python3 test.py \
+        --testfile    datasets/model_data/train_test/test.parquet \
+        --savedmodel  models/KDA_model.h5 \
+        --outfile     datasets/predictions/test_prediction.parquet
+"""
+
 import pandas as pd
 import warnings
 import sys
@@ -10,10 +18,13 @@ warnings.filterwarnings('ignore')
 
 def main():
     # Argument parsing
-    parser = ArgumentParser(description="Specifying Input Parameters")
-    parser.add_argument("-te", "--testfile", help="Specify the full path of the file with TCR sequences")
-    parser.add_argument("-sm", "--savedmodel", help="Specify saved model file")
-    parser.add_argument("-o", "--outfile", default=sys.stdout, help="Specify output file")
+    parser = ArgumentParser(description="Predict binding with a trained epiTCR-KDA model.")
+    parser.add_argument("-te", "--testfile", required=True,
+                        help="Test set (.parquet) with CDR3b and epitope columns")
+    parser.add_argument("-sm", "--savedmodel", required=True,
+                        help="Trained model to load (.h5)")
+    parser.add_argument("-o", "--outfile", required=True,
+                        help="Path to write the predictions to (.parquet)")
 
     args = parser.parse_args()
 
@@ -47,5 +58,7 @@ def main():
     print("###---SAVE DATA")
     predicted_data.to_parquet(args.outfile)
 
+    return 0
+
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

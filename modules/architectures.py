@@ -1,20 +1,5 @@
-import numpy as np
-import pandas as pd
-import sklearn.metrics as metrics
-from sklearn.model_selection import KFold, cross_val_score, train_test_split, cross_validate
-from sklearn.svm import SVC
-from sklearn.pipeline import make_pipeline
-from sklearn.metrics import (accuracy_score, roc_auc_score, confusion_matrix, classification_report,
-                             precision_score, recall_score, roc_curve, auc)
 import tensorflow as tf
 from tensorflow import keras
-from tensorflow.keras import layers
-import matplotlib.pyplot as plt
-import seaborn as sns
-from tqdm import tqdm
-import time
-import functools
-from biopandas.pdb import PandasPdb
 
 # Create the Distiller class
 class Distiller(keras.Model):

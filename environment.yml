@@ -11,8 +11,12 @@ dependencies:
   - keras
   - numpy
   - pandas
+  - pyarrow
   - plotly
   - scipy
+  - matplotlib
+  - seaborn
+  - xgboost
   - scikit-learn
   - pip
   - pip:

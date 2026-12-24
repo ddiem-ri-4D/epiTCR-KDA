@@ -1,7 +1,16 @@
+r"""Train the epiTCR-KDA model and write predictions for a test set.
+
+Run from the repository root, for example:
+    python3 train.py \
+        --trainfile datasets/model_data/train_test/train.parquet \
+        --testfile  datasets/model_data/train_test/test.parquet \
+        --savemodel models/KDA_model.h5 \
+        --outfile   datasets/predictions/test_prediction.parquet
+"""
+
 import numpy as np
 import pandas as pd
 import warnings
-import os
 import sys
 from tensorflow import keras
 from tensorflow.keras import layers
@@ -14,11 +23,15 @@ warnings.filterwarnings('ignore')
 
 def main():
     # Argument parsing
-    parser = ArgumentParser(description="Specifying Input Parameters")
-    parser.add_argument("-tr", "--trainfile", help="Specify the full path of the training file with TCR sequences")
-    parser.add_argument("-te", "--testfile", help="Specify the full path of the file with TCR sequences")
-    parser.add_argument("-sm", "--savemodel", help="Specify save model file")
-    parser.add_argument("-otest", "--outfiletest", default=sys.stdout, help="Specify output file")
+    parser = ArgumentParser(description="Train the epiTCR-KDA model.")
+    parser.add_argument("-tr", "--trainfile", required=True,
+                        help="Training set (.parquet) with CDR3b, epitope and binder columns")
+    parser.add_argument("-te", "--testfile", required=True,
+                        help="Test set (.parquet) with CDR3b, epitope and binder columns")
+    parser.add_argument("-sm", "--savemodel", required=True,
+                        help="Path to write the trained model to (.h5)")
+    parser.add_argument("-o", "--outfile", required=True,
+                        help="Path to write the test-set predictions to (.parquet)")
 
     args = parser.parse_args()
 
@@ -139,7 +152,9 @@ def main():
     data_pred = pd.concat([test_data, df_label], axis=1)
 
     print("###---SAVE DATA TEST")
-    data_pred.to_parquet(args.outfiletest)
+    data_pred.to_parquet(args.outfile)
+
+    return 0
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())
