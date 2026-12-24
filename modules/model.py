@@ -26,13 +26,6 @@ def analyze_false_predictions(test_data, y_true, y_pred):
     
     return summary_df
 
-def list_unseen_epitopes(train_data, test_data):
-    train_epitopes = set(train_data.epitope.unique())
-    test_epitopes = set(test_data.epitope.unique())
-    
-    unseen_epitopes = test_epitopes - train_epitopes
-    return list(unseen_epitopes), len(unseen_epitopes)
-
 def plot_roc_auc(y_true, y_score):
     fpr, tpr, _ = roc_curve(y_true, y_score)
     auc_value = roc_auc_score(y_true, y_score)
