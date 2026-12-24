@@ -4,8 +4,8 @@ import os
 from imblearn.under_sampling import RandomUnderSampler
 
 def data_representation(data):
-    cdr3_data = extract_protein_dihedral(data.CDR3b.unique(), "./datasets/DA_TSVFiles/")
-    epitope_data = extract_protein_dihedral(data.epitope.unique(), "./datasets/DA_TSVFiles/")
+    cdr3_data = extract_protein_dihedral(data.CDR3b.unique(), "./datasets/dihedral_angles/")
+    epitope_data = extract_protein_dihedral(data.epitope.unique(), "./datasets/dihedral_angles/")
 
     combined_data = create_dataframe(data, cdr3_data, epitope_data)
     combined_data_split = combined_data[[f'T{i}' for i in range(1, 35)] + [f'E{i}' for i in range(1, 19)]]
