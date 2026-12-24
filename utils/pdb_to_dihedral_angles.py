@@ -1,3 +1,13 @@
+"""Extract backbone dihedral angles from predicted 3D structures.
+
+Reads every .pdb in datasets/structures_pdb/ and writes one .tsv per
+sequence into datasets/dihedral_angles/, with the residue identifier, its
+phi and psi angles in degrees, and its Ramachandran region.
+
+Run from the repository root:
+    python3 utils/pdb_to_dihedral_angles.py
+"""
+
 import numpy as np
 import pandas as pd
 import os

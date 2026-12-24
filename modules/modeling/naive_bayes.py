@@ -1,3 +1,13 @@
+r"""Naive Bayes baseline for TCR-peptide binding prediction.
+
+Run from the repository root:
+    python3 -m modules.modeling.naive_bayes \
+        --trainfile datasets/model_data/train_test/train.parquet \
+        --testfile  datasets/model_data/train_test/test.parquet \
+        --savemodel naive_bayes_model.pickle \
+        --outfile   naive_bayes_prediction.parquet
+"""
+
 import numpy as np
 import pandas as pd
 from sklearn.naive_bayes import GaussianNB
@@ -12,11 +22,15 @@ warnings.filterwarnings('ignore')
 
 def main():
     # Argument parsing
-    parser = ArgumentParser(description="Specifying Input Parameters")
-    parser.add_argument("-tr", "--trainfile", help="Specify the full path of the training file with TCR sequences")
-    parser.add_argument("-te", "--testfile", help="Specify the full path of the file with TCR sequences")
-    parser.add_argument("-sm", "--savemodel", help="Specify save model file")
-    parser.add_argument("-o", "--outfile", default=sys.stdout, help="Specify output file")
+    parser = ArgumentParser(description="Naive Bayes baseline for TCR-peptide binding prediction.")
+    parser.add_argument("-tr", "--trainfile", required=True,
+                        help="Training set (.parquet) with CDR3b, epitope and binder columns")
+    parser.add_argument("-te", "--testfile", required=True,
+                        help="Test set (.parquet) with CDR3b, epitope and binder columns")
+    parser.add_argument("-sm", "--savemodel", required=True,
+                        help="Path to write the trained model to (.pickle)")
+    parser.add_argument("-o", "--outfile", required=True,
+                        help="Path to write the test-set predictions to (.parquet)")
 
     args = parser.parse_args()
 
@@ -68,5 +82,7 @@ def main():
     print("###---SAVE DATA TEST")
     data_pred.to_parquet(args.outfile)
 
+    return 0
+
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

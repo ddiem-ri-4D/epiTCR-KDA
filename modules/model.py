@@ -1,3 +1,7 @@
+"""Evaluation and plotting helpers: ROC curves, confusion matrices and
+summaries of the predictions a model got wrong.
+"""
+
 import pandas as pd
 import matplotlib.pyplot as plt
 import seaborn as sns
