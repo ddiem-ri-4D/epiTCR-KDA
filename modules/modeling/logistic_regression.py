@@ -16,7 +16,7 @@ def main():
     parser.add_argument("-tr", "--trainfile", help="Specify the full path of the training file with TCR sequences")
     parser.add_argument("-te", "--testfile", help="Specify the full path of the file with TCR sequences")
     parser.add_argument("-sm", "--savemodel", help="Specify save model file")
-    parser.add_argument("-otest", "--outfiletest", default=sys.stdout, help="Specify output file")
+    parser.add_argument("-o", "--outfile", default=sys.stdout, help="Specify output file")
 
     args = parser.parse_args()
 
@@ -68,7 +68,7 @@ def main():
     data_pred = pd.concat([test_data, df_label], axis=1)
 
     print("###---SAVE DATA TEST")
-    data_pred.to_parquet(args.outfiletest)
+    data_pred.to_parquet(args.outfile)
 
 if __name__ == "__main__":
     main()
