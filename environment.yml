@@ -11,6 +11,7 @@ dependencies:
   - keras
   - numpy
   - pandas
+  - pyarrow
   - plotly
   - scipy
   - scikit-learn

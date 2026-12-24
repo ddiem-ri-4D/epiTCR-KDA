@@ -29,8 +29,8 @@ def ramachandran_type(phi, psi):
     else:
         return "Unknown"
 
-pdb_folder_path = "./datasets/DA_TSVFiles"
-output_folder_path = "./datasets/3DS_PDBFiles"
+pdb_folder_path = "./datasets/3DS_PDBFiles"
+output_folder_path = "./datasets/DA_TSVFiles"
 file_extension = ".pdb"
 
 # List of PDB files in the folder
