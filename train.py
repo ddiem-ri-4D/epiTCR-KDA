@@ -127,7 +127,8 @@ def main():
     distiller.fit(X_train_cv, y_train_cv, epochs=3)
     distiller.evaluate(X_test_cv, y_test_cv)
 
-    # Train student model from scratch
+    # Train an identical student without distillation. This is a baseline for
+    # comparison only; it is not the model that gets saved.
     student_scratch_model.compile(
         optimizer=keras.optimizers.Adam(),
         loss=keras.losses.BinaryCrossentropy(from_logits=True),
@@ -137,12 +138,13 @@ def main():
     student_scratch_model.fit(X_train_cv, y_train_cv, epochs=3)
     student_scratch_model.evaluate(X_test_cv, y_test_cv)
 
-    # Save the trained student model
-    student_scratch_model.save(args.savemodel)
+    # Save the distilled student. distiller.fit() above trained this
+    # network in place, so student_model now holds the distilled weights.
+    student_model.save(args.savemodel)
 
     print("###---EVALUATION-TEST")
 
-    predicted_probabilities = student_scratch_model.predict(X_test_cv)
+    predicted_probabilities = student_model.predict(X_test_cv)
     predicted_labels = (predicted_probabilities >= 0.5).astype(int)
 
     df_label = pd.DataFrame({

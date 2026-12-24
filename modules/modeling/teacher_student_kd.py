@@ -144,7 +144,8 @@ def main():
     # Evaluate student on test dataset
     distiller.evaluate(X_test_cv, test_labels_binary)
 
-    # Train student as done usually
+    # Train an identical student without distillation. This is a baseline for
+    # comparison only; it is not the model that gets saved.
     student_scratch_model.compile(
         optimizer=keras.optimizers.Adam(),
         loss=keras.losses.BinaryCrossentropy(from_logits=True),
@@ -155,11 +156,11 @@ def main():
     student_scratch_model.fit(X_train_cv, train_labels_binary, epochs=3)
     student_scratch_model.evaluate(X_test_cv, test_labels_binary)
 
-    student_scratch_model.save(args.savemodel)
+    student_model.save(args.savemodel)
 
     print("###---EVALUATION-TEST")
 
-    predicted_probabilities = student_scratch_model.predict(X_test_cv)
+    predicted_probabilities = student_model.predict(X_test_cv)
     predicted_labels = (predicted_probabilities >= 0.5).astype(int)
 
     df_label = pd.DataFrame(zip(predicted_probabilities.squeeze(), predicted_labels.squeeze()), columns=['proba_pred', 'binder_pred'])

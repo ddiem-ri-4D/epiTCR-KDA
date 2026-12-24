@@ -114,11 +114,16 @@ binding, and `binder_pred`, that probability thresholded at 0.5.
 writes to whatever `--savemodel` names, so give it a different path to keep the
 released model.
 
+What gets saved is the distilled student: `distiller.fit()` trains that network
+in place, and `train.py` saves it. The script also trains an identical student
+without distillation, as a baseline for comparison; that one is never saved.
+
 ### 5. Baseline models
 
 `modules/modeling/` holds the architectures epiTCR-KDA was compared against
 (CNN, DNN, MLP, LSTM, BiLSTM, Transformer, random forest, XGBoost, SVM, kNN,
-logistic regression and naive Bayes), plus `teacher_student_kd.py`. Each takes
+logistic regression and naive Bayes). `teacher_student_kd.py` repeats what
+`train.py` does and is kept for reference. Each takes
 the same arguments as `train.py` and is run as a module from the repository
 root:
 
